@@ -83,7 +83,7 @@ const P = [
  ["atenas-hexagon","2026","Atenas Hexagon","Capacitación técnica: laboratorio 3D de cableado, evaluación por roles, PWA.","edu",["React","3D","PWA"],{star:1,priv:1}],
  ["hacienda-pixel","2026","Hacienda Pixel","Juego incremental de hacienda multijugador.","juego",["Node.js","PostgreSQL"],{star:1}],
  ["viento-bound","2026","Viento Bound","Artillería por turnos multijugador para celular.","juego",["Node.js","WebSockets"],{star:1,live:"https://viento-bound.onrender.com"}],
- ["chauchera","2026","Chauchera","App de micropagos.","web",["Next.js","Supabase"]],
+ ["chauchera","2026","Chauchera","Pagos de hasta $5.000 con QR para taxis, colectivos y almacenes: el comercio recibe el aviso al instante. Demo con datos de ejemplo.","web",["Next.js","Supabase","PWA"],{live:"https://chauchera-demo.vercel.app"}],
  ["sap-academy","2026","SAP Academy","Curso de SAP en la web.","edu",["Next.js","Supabase"],{live:"https://sap-academy-gray.vercel.app"}],
  ["arce-online","2026","Arce Online","RPG de plataformas multijugador para celular.","juego",["Node.js","WebSockets"],{live:"https://arce-online.onrender.com"}],
  ["mina","2026","Mina Incremental","Juego idle de minería con guardado en la nube o modo invitado.","juego",["React","TypeScript","Supabase"],{live:"https://mina-incremental.vercel.app"}],
