@@ -80,7 +80,7 @@ const P = [
  ["pixelito","2026","Pixelito","Creador de juegos para niños con voz, tutoriales y cuaderno.","edu",["React","Supabase","Voz"],{star:1,live:"https://pixelito.vercel.app",demo2:["🎨 Taller de juegos","https://taller-de-juegos.vercel.app"]}],
  ["robopy","2026","RoboPy","Aprende Python programando un robot, en 49 niveles.","edu",["Python","Web"],{star:1,live:"https://robopy.vercel.app"}],
  ["veil-hunters","2026","Veil Hunters RPG","RPG de acción publicado en Roblox.","juego",["Roblox","Luau"],{star:1,play:"https://www.roblox.com/games/118352655800846"}],
- ["atenas-hexagon","2026","Atenas Hexagon","Capacitación técnica: laboratorio 3D de cableado, evaluación por roles, PWA.","edu",["React","3D","PWA"],{live:"https://atenas-hexagon.vercel.app",star:1}],
+ ["atenas-hexagon","2026","Atenas Hexagon","Capacitación técnica: laboratorio 3D de cableado, evaluación por roles, PWA.","edu",["React","3D","PWA"],{star:1,priv:1}],
  ["hacienda-pixel","2026","Hacienda Pixel","Juego incremental de hacienda multijugador.","juego",["Node.js","PostgreSQL"],{star:1}],
  ["viento-bound","2026","Viento Bound","Artillería por turnos multijugador para celular.","juego",["Node.js","WebSockets"],{star:1,live:"https://viento-bound.onrender.com"}],
  ["chauchera","2026","Chauchera","App de micropagos.","web",["Next.js","Supabase"]],
