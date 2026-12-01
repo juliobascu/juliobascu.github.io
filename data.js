@@ -113,6 +113,19 @@ const P = [
  ["extensiones","2026","Extensiones de Chrome","Limpiador de anuncios y extractor de modelos 3D.","web",["JavaScript","Chrome"]],
  ["clickbot","2026","ClickBot","Tester de bots para Roblox con visión por computador.","ia",["OpenCV","Python"]],
  ["atenas-ar","2026","Atenas AR","Realidad aumentada para la planta.","industria",["Unity","AR"]],
+ ["rocket-ml-lab","2026","RocketLab","Simulador educativo: un cohete aprende a aterrizar solo con aprendizaje por refuerzo (Q-learning) en una escena 3D.","ia",["Three.js","Q-learning","Vite"],{live:"https://rocket-ml-lab.vercel.app"}],
+ ["magia-threejs","2026","El Sistema del Devorador de Cielos","Aventura isekai en 3D en el navegador: mundo abierto, capítulos y magia.","juego",["Three.js","JavaScript"],{live:"https://magia-threejs.vercel.app"}],
+ ["colobot-2d","2026","Colobot 2D","Colonización y estrategia en 2D: programa robots para cumplir misiones. Inspirado en Colobot.","juego",["JavaScript","Canvas"],{live:"https://colobot-2d.vercel.app"}],
+ ["holyquests","2026","Kingdom Quest","App RPG familiar: los padres crean misiones de la vida real y los hijos las completan con evidencia.","edu",["Flutter","SQLite"]],
+ ["simulador-bot","2026","Simulador de ecosistema autónomo","Simulación en Godot donde las cadenas de producción emergen de reglas locales entre agentes.","ia",["Godot","GDScript"]],
+ ["rpg-game-js","2025","RPG pixel art","RPG top-down en el navegador con intro animada, música y arte pixel.","juego",["JavaScript","HTML5"],{live:"https://rpg-game-js.vercel.app"}],
+ ["agroplast","2025","AgroPlast","Reciclaje de plásticos agrícolas: los agricultores ganan tokens y las empresas compran el material.","web",["React","Vite","TypeScript"],{live:"https://agroplast.vercel.app"}],
+ ["linea-digital","2025","Línea Digital","Menús diarios para pequeños negocios, con panel de administración y pagos por MercadoPago.","web",["Node.js","MongoDB","MercadoPago"]],
+ ["iglesia-saas","2025","Church SaaS","Sistema multi-iglesia: miembros, diezmos, actividades, ministerios y reportes por roles.","web",["Flask","SQLAlchemy","SQLite"]],
+ ["mi-equipo","2025","Mi Equipo","Gestión de un equipo de fútbol infantil: jugadores, partidos y estadísticas.","web",["React","Firebase"]],
+ ["dungeonai","2025","DungeonAI Master","Juega D&D 5e con una IA como Dungeon Master que usa los datos reales de la campaña.","ia",["FastAPI","Next.js","OpenAI"]],
+ ["juego-magia","2025","Grimorio Combinatorio","Juego isekai de texto y gestión donde se descubre magia combinando elementos.","juego",["Flask","Angular"]],
+ ["helpdesk","2022","Helpdesk","Mesa de ayuda: tickets asignados a técnicos, con estados e historial.","web",["Django"]],
 ].map(([id,era,name,desc,cat,tech,x={}])=>({id,era,name,desc,cat,tech,...x}));
 
 
