@@ -121,11 +121,11 @@ const P = [
  ["rpg-game-js","2025","RPG pixel art","RPG top-down en el navegador con intro animada, música y arte pixel.","juego",["JavaScript","HTML5"],{live:"https://rpg-game-js.vercel.app"}],
  ["agroplast","2025","AgroPlast","Reciclaje de plásticos agrícolas: los agricultores ganan tokens y las empresas compran el material.","web",["React","Vite","TypeScript"],{live:"https://agroplast.vercel.app"}],
  ["linea-digital","2025","Línea Digital","Menús diarios para pequeños negocios, con panel de administración y pagos por MercadoPago.","web",["Node.js","MongoDB","MercadoPago"]],
- ["iglesia-saas","2025","Church SaaS","Sistema multi-iglesia: miembros, diezmos, actividades, ministerios y reportes por roles.","web",["Flask","SQLAlchemy","SQLite"]],
+ ["iglesia-saas","2025","Church SaaS","Sistema multi-iglesia: miembros, diezmos, actividades, ministerios y reportes por roles. Demo: código demo, admin@demo.cl / demo1234 (tarda ~1 min en despertar).","web",["Flask","SQLAlchemy","SQLite"],{live:"https://iglesia-church-saas.onrender.com"}],
  ["mi-equipo","2025","Mi Equipo","Gestión de un equipo de fútbol infantil: jugadores, partidos y estadísticas.","web",["React","Firebase"]],
  ["dungeonai","2025","DungeonAI Master","Juega D&D 5e con una IA como Dungeon Master que usa los datos reales de la campaña.","ia",["FastAPI","Next.js","OpenAI"]],
  ["juego-magia","2025","Grimorio Combinatorio","Juego isekai de texto y gestión donde se descubre magia combinando elementos.","juego",["Flask","Angular"]],
- ["helpdesk","2022","Helpdesk","Mesa de ayuda: tickets asignados a técnicos, con estados e historial.","web",["Django"]],
+ ["helpdesk","2022","Helpdesk","Mesa de ayuda: tickets asignados a técnicos, con estados e historial. Demo: demo / demo1234 (tarda ~1 min en despertar).","web",["Django"],{live:"https://helpdesk-3005.onrender.com"}],
 ].map(([id,era,name,desc,cat,tech,x={}])=>({id,era,name,desc,cat,tech,...x}));
 
 
