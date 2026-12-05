@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación 3D · Robot de almacén que planifica su ruta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="robot.css">
+    <script type="importmap">
+        { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+</head>
+<body>
+    <nav class="topnav">
+        <div class="brand"><span class="dot"></span>LAB · Búsqueda en grafos</div>
+        <div class="links">
+            <a href="index.html">Laboratorio 2D</a>
+            <a href="robot.html" class="active">Simulación 3D · Robot</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="paper-head">
+            <p class="kicker">Aplicación real · Planificación de rutas en robótica móvil</p>
+            <h1>Robot de almacén que planifica su ruta</h1>
+            <p class="abstract">
+                Un robot autónomo recorre una bodega. Su mapa es una <b>grilla de ocupación</b> (celdas libres, estanterías y
+                terreno difícil) y usa el algoritmo que elijas para calcular la ruta hasta el destino. Si pones un obstáculo
+                en su camino mientras avanza, lo detecta y <b>re-planifica</b>, igual que un robot real.
+            </p>
+        </header>
+
+        <section class="panel sim">
+            <div class="fig-title"><span>Fig. 3</span> Simulación: arrastra para girar la cámara, rueda para zoom</div>
+            <div class="sim-wrap" id="sim-wrap">
+                <canvas id="sim"></canvas>
+
+                <div class="hud hud-left">
+                    <div class="group">
+                        <span class="label">Algoritmo de planificación</span>
+                        <select id="r-algo"></select>
+                    </div>
+                    <div class="group">
+                        <span class="label">Clic en el piso para…</span>
+                        <div class="seg" id="r-tool">
+                            <button data-tool="goal" class="active" title="Elegir destino (G)">🎯 Destino</button>
+                            <button data-tool="box" title="Poner o quitar una caja (C)">📦 Caja</button>
+                            <button data-tool="mud" title="Pintar terreno difícil (D)">≈ Terreno</button>
+                            <button data-tool="camera" title="Solo mover la cámara (V)">🎥 Cámara</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <button class="btn primary" id="r-go">▶ Planificar y avanzar</button>
+                        <button class="btn" id="r-pause">⏸</button>
+                    </div>
+                    <div class="row">
+                        <button class="btn" id="r-surprise" title="Alguien deja una caja en la ruta del robot">⚠ Obstáculo sorpresa</button>
+                        <button class="btn ghost" id="r-new">Nueva bodega</button>
+                    </div>
+                    <div class="group">
+                        <span class="label">Velocidad de simulación</span>
+                        <input type="range" id="r-speed" min="1" max="10" value="5">
+                    </div>
+                    <label class="check"><input type="checkbox" id="r-show" checked> Mostrar la exploración del algoritmo</label>
+                    <div class="group">
+                        <span class="label">Cámara</span>
+                        <div class="seg" id="r-cam">
+                            <button data-cam="orbit" class="active">Libre</button>
+                            <button data-cam="follow">Seguir robot</button>
+                            <button data-cam="top">Cenital</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud hud-right">
+                    <div class="label">Telemetría</div>
+                    <div class="status-line" id="r-status">Iniciando…</div>
+                    <dl class="telemetry">
+                        <dt>Algoritmo</dt><dd id="t-algo">—</dd>
+                        <dt>Nodos expandidos</dt><dd id="t-expanded">—</dd>
+                        <dt>Tiempo de cálculo</dt><dd id="t-ms">—</dd>
+                        <dt>Largo de ruta</dt><dd id="t-length">—</dd>
+                        <dt>Costo de ruta</dt><dd id="t-cost">—</dd>
+                        <dt>Recorrido</dt><dd id="t-traveled">0 m</dd>
+                        <dt>Energía usada</dt><dd id="t-energy">0</dd>
+                        <dt>Re-planificaciones</dt><dd id="t-replans">0</dd>
+                    </dl>
+                </div>
+
+                <div class="hud hud-legend">
+                    <span><i class="sw start"></i>Robot</span>
+                    <span><i class="sw goal"></i>Destino</span>
+                    <span><i class="sw closed"></i>Explorado</span>
+                    <span><i class="sw frontier"></i>Frontera</span>
+                    <span><i class="sw path"></i>Ruta</span>
+                    <span><i class="sw mud"></i>Terreno difícil (×4)</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel bench">
+            <div class="fig-title"><span>Tabla 3</span> Los 5 algoritmos desde la posición actual del robot hasta el destino</div>
+            <p class="caption">Se recalcula en cada planificación. En robótica importa tanto el costo de la ruta (tiempo y energía) como cuántos nodos tiene que expandir el planificador (tiempo de cálculo a bordo).</p>
+            <div id="r-bench"></div>
+        </section>
+
+        <section class="panel reference">
+            <div class="fig-title"><span>Nota</span> Cómo se relaciona con robots reales</div>
+            <div class="notes">
+                <div>
+                    <h4>Grilla de ocupación y costmap</h4>
+                    <p>Los robots móviles (aspiradoras, robots de bodega, vehículos de reparto) arman un mapa dividido en celdas con un sensor LiDAR. Cada celda dice si está libre, ocupada o si cuesta más pasar por ella. Eso es exactamente un grafo: cada celda es un nodo y cada movimiento a una celda vecina es una arista con costo.</p>
+                </div>
+                <div>
+                    <h4>Planificador global</h4>
+                    <p>En ROS 2 (Nav2), el planificador global por defecto usa Dijkstra o A* sobre ese costmap. BFS sirve cuando todas las celdas cuestan lo mismo; DFS no se usa para navegar porque da rutas largas, y la búsqueda voraz es rápida pero puede llevar al robot por el terreno caro.</p>
+                </div>
+                <div>
+                    <h4>Re-planificación</h4>
+                    <p>El mundo cambia: una persona deja una caja en el pasillo. El robot real vuelve a calcular la ruta varias veces por segundo desde donde está. Algoritmos como D* Lite reutilizan el cálculo anterior para hacerlo más rápido; aquí se recalcula desde cero con el algoritmo elegido.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Atajos: <kbd>G</kbd> destino · <kbd>C</kbd> caja · <kbd>D</kbd> terreno · <kbd>V</kbd> cámara · <kbd>Espacio</kbd> pausar · Hecho por Julio Bascuñán · Gráficos con Three.js
+        </footer>
+    </div>
+
+    <script src="algorithms.js"></script>
+    <script type="module" src="robot.js"></script>
+</body>
+</html>

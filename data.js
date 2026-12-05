@@ -64,7 +64,7 @@ const P = [
  ["lups","2025","LUPs digital","Lecciones de un punto y capacitaciones con firma digital de cada participante.","industria",["Flask","SQLite"],{live:"https://demo-lups.vercel.app",emp:10}],
  ["compras","2025","Análisis de compras","Analizador de salidas de inventario.","industria",["Python","Pandas"],{live:"https://compras-black.vercel.app"}],
  ["monitor","2025","Monitor de carpetas","Avisa por correo cuando llegan archivos.","industria",["Python","watchdog"]],
- ["bfs-dfs","2025","BFS y DFS","Visualizador interactivo de BFS y DFS: dibuja tu grafo o laberinto, avanza paso a paso y compara ambos lado a lado.","uni",["JavaScript","Algoritmos"],{live:"https://juliobascu.github.io/demos/bfs-y-dfs/"}],
+ ["bfs-dfs","2025","BFS, DFS, Dijkstra y A*","Laboratorio de algoritmos de búsqueda paso a paso y simulación 3D de un robot de bodega que planifica y re-planifica su ruta.","uni",["JavaScript","Algoritmos"],{live:"https://juliobascu.github.io/demos/bfs-y-dfs/"}],
  ["gacha","2025","RNG Gacha","Juego de gachapon con cuentas, tiradas y colección.","juego",["Flask","SQLite"],{live:"https://rng-gacha.vercel.app"}],
  ["guerra-tiempo","2025","Guerra de Tiempo","Estrategia medieval de navegador: construye tu aldea y gestiona madera, barro y hierro.","juego",["Flask","SQLAlchemy"],{live:"https://guerra-de-tiempo.vercel.app"}],
  ["sky","2025","Sky 3D Chat","Chat 3D en tiempo real.","web",["Three.js","WebSockets"],{live:"https://sky-3d-chat.onrender.com"}],
